@@ -1,0 +1,17 @@
+# 爬蟲
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# 資料處理
+pandas>=2.0.0
+
+# 視覺化
+streamlit>=1.30.0
+
+# 文字分析
+jieba>=0.42.1          # 中文斷詞（評論分析用）
+
+# 工具
+python-dotenv>=1.0.0
+tqdm>=4.66.0           # 爬取進度條

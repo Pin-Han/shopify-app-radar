@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# 資料檔
+data/shopify_apps.db    # SQLite 不上傳（太大、二進位）
+data/snapshots/         # 原始 JSON 不上傳
+# data/csv/ 是允許上傳的（給 Streamlit Cloud 讀取）
+
+# 環境變數
+.env
+.env.local
+
+# 系統檔
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Streamlit
+.streamlit/secrets.toml

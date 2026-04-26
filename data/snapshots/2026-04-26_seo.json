@@ -1,0 +1,618 @@
+[
+  {
+    "slug": "smart-seo",
+    "url": "https://apps.shopify.com/smart-seo",
+    "name": "Sherpas: Smart SEO",
+    "developer": "Sherpas Design",
+    "tagline": "Drive traffic and sales through improved SEO and page speed.",
+    "description": "",
+    "rating": 4.9,
+    "review_count": 907,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Free",
+        "price_text": "Free",
+        "price_monthly": 0.0,
+        "is_free": true,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Pro",
+        "price_text": "$14.99/month",
+        "price_monthly": 14.99,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Business",
+        "price_text": "$24.99/month",
+        "price_monthly": 24.99,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Premium",
+        "price_text": "$49.99/month",
+        "price_monthly": 49.99,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:16.725702+00:00"
+  },
+  {
+    "slug": "ultra-seo",
+    "url": "https://apps.shopify.com/ultra-seo",
+    "name": "Ultra SEO",
+    "developer": "Coolence",
+    "tagline": "Dramatically increase traffic! Simple, powerful and smart!",
+    "description": "",
+    "rating": null,
+    "review_count": null,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Free 7 Day Trial!",
+        "price_text": "$10/month",
+        "price_monthly": 10.0,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:19.348434+00:00"
+  },
+  {
+    "slug": "seo-doctor",
+    "url": "https://apps.shopify.com/seo-doctor",
+    "name": "Magical SEO Doctor ",
+    "developer": "Magical Apps",
+    "tagline": "Easy SEO tools to audit your store, rank higher, and...",
+    "description": "SEO tools to audit and optimize your store on autopilot. Improve your search ranking and sell more with the SEO Doctor Shopify app.",
+    "rating": 4.3,
+    "review_count": 140,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Free - Manual",
+        "price_text": "Free",
+        "price_monthly": 0.0,
+        "is_free": true,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Basic - Automated",
+        "price_text": "$14.99/month",
+        "price_monthly": 14.99,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Pro - Automated",
+        "price_text": "$29/month",
+        "price_monthly": 29.0,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Enterprise",
+        "price_text": "$79/month",
+        "price_monthly": 79.0,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:22.173453+00:00"
+  },
+  {
+    "slug": "seo-photo-optimizer",
+    "url": "https://apps.shopify.com/seo-photo-optimizer",
+    "name": "SpurIT SEO Image Optimizer",
+    "developer": "SpurIT LLC",
+    "tagline": "Improve image SEO by optimizing product image size & alt...",
+    "description": "Use SEO Image Optimizer for your Shopify store and get 3 apps in 1: picture resizer, image compression tool, and SEO image alt tag add on.",
+    "rating": 4.4,
+    "review_count": 30,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Basic",
+        "price_text": "$9.95/month",
+        "price_monthly": 9.95,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Advanced",
+        "price_text": "$15.95/month",
+        "price_monthly": 15.95,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Unlimited",
+        "price_text": "$19.95/month",
+        "price_monthly": 19.95,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:25.051952+00:00"
+  },
+  {
+    "slug": "seo-all-in-one",
+    "url": "https://apps.shopify.com/seo-all-in-one",
+    "name": "Optim : Auto & All in One SEO",
+    "developer": "Softpulse Infotech",
+    "tagline": "Boost organic traffic w/ JSON-LD, Meta title, ALT text &...",
+    "description": "Set dynamic and unique meta title, description and keywords for shopify products, collections and all pages. ALT text, JSON-LD and more.",
+    "rating": 3.9,
+    "review_count": 62,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Enterprise",
+        "price_text": "$8.99/month",
+        "price_monthly": 8.99,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:27.727400+00:00"
+  },
+  {
+    "slug": "json-ld-for-seo",
+    "url": "https://apps.shopify.com/json-ld-for-seo",
+    "name": "Ilana's JSON‑LD for SEO (TM)",
+    "developer": "Ilana Davis LLC",
+    "tagline": "Get SEO traffic through Googles Rich Results and Rich Snippets",
+    "description": "If you want to be seen on Google without spending the time to manually add structured data to your Shopify store, this is the app! JSON-LD makes it so easy.",
+    "rating": 5.0,
+    "review_count": 418,
+    "built_for_shopify": false,
+    "pricing_plans": [
+      {
+        "plan_name": "Annual Pro",
+        "price_text": "$399/year",
+        "price_monthly": 399.0,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:30.373289+00:00"
+  },
+  {
+    "slug": "seo-ranger",
+    "url": "https://apps.shopify.com/seo-ranger",
+    "name": "SEO Ranger",
+    "developer": "Uplinkly",
+    "tagline": "Fix Your SEO, Boost Rankings and Get More Traffic",
+    "description": "",
+    "rating": 4.7,
+    "review_count": 22,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Free Forever",
+        "price_text": "Free",
+        "price_monthly": 0.0,
+        "is_free": true,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Done-For-You",
+        "price_text": "$19/month",
+        "price_monthly": 19.0,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:33.065354+00:00"
+  },
+  {
+    "slug": "seo-meta-manager",
+    "url": "https://apps.shopify.com/seo-meta-manager",
+    "name": "SEO Manager | venntov",
+    "developer": "venntov",
+    "tagline": null,
+    "description": "Boost your Shopify store’s rankings with AI-powered SEO for Google, ChatGPT, and Gemini. Automate SEO tasks, enhance structured data, and drive more traffic.",
+    "rating": 4.6,
+    "review_count": 482,
+    "built_for_shopify": false,
+    "pricing_plans": [
+      {
+        "plan_name": "Starter",
+        "price_text": "$9/month",
+        "price_monthly": 9.0,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Essential",
+        "price_text": "$29/month",
+        "price_monthly": 29.0,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Professional",
+        "price_text": "$59/month",
+        "price_monthly": 59.0,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:35.872463+00:00"
+  },
+  {
+    "slug": "plug-in-seo",
+    "url": "https://apps.shopify.com/plug-in-seo",
+    "name": "Plug in SEO",
+    "developer": "Plug in Useful",
+    "tagline": "All-in-one SEO app to help stores increase organic traffic.",
+    "description": "Shopify SEO app that helps DIY store owners audit their stores, find issues and fix them easily to increase organic traffic & sales.",
+    "rating": 4.6,
+    "review_count": 665,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Lite",
+        "price_text": "$29.99/month",
+        "price_monthly": 29.99,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Standard",
+        "price_text": "$49.99/month",
+        "price_monthly": 49.99,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Premium",
+        "price_text": "$79.99/month",
+        "price_monthly": 79.99,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:38.672680+00:00"
+  },
+  {
+    "slug": "turbo-seo-one-click-json-ld",
+    "url": "https://apps.shopify.com/turbo-seo-one-click-json-ld",
+    "name": "TurboSEO",
+    "developer": "Eastside Co®",
+    "tagline": "Supercharge your store's SEO performance and fix issues easily",
+    "description": "TurboSEO supercharges your Shopify store's SEO. Automatically detect and fix SEO issues directly within the app for improved organic search performance.",
+    "rating": 5.0,
+    "review_count": 1,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Free",
+        "price_text": "Free",
+        "price_monthly": 0.0,
+        "is_free": true,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Base - was $10.00",
+        "price_text": "$5/month",
+        "price_monthly": 5.0,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Pro - WAS $20.00",
+        "price_text": "$10/month",
+        "price_monthly": 10.0,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Pro+ - Was $60.00",
+        "price_text": "$30/month",
+        "price_monthly": 30.0,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:41.343400+00:00"
+  },
+  {
+    "slug": "seometriks",
+    "url": "https://apps.shopify.com/seometriks",
+    "name": "SEO Metriks All‑in‑One SEO",
+    "developer": "EXENLABS",
+    "tagline": "A complete tool to monitor and take control of your...",
+    "description": "Use 23 pro-level SEO software tools to do keyword research and check rankings, spy on competitors, optimise your SEO, track google rankings and much more.",
+    "rating": 4.7,
+    "review_count": 9,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Lite",
+        "price_text": "$14.99/month",
+        "price_monthly": 14.99,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:44.233981+00:00"
+  },
+  {
+    "slug": "seo-expert-pro",
+    "url": "https://apps.shopify.com/seo-expert-pro",
+    "name": "SEO Expert Pro ‑ SEO Optimizer",
+    "developer": " Expert Village Media Technologies",
+    "tagline": "Your store’s SEO manager to optimize on-page factors & more...",
+    "description": "This app helps Shopify store users to check and fix their store's SEO issues and also allow to update meta tags of the store.",
+    "rating": 4.4,
+    "review_count": 111,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Free",
+        "price_text": "Free",
+        "price_monthly": 0.0,
+        "is_free": true,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:46.919316+00:00"
+  },
+  {
+    "slug": "seo-product-optimizer",
+    "url": "https://apps.shopify.com/seo-product-optimizer",
+    "name": "SPO ‑ SEO Product Optimizer",
+    "developer": "SillyCube Technology Ltd.",
+    "tagline": "Optimize SEO for Social Media. Generate Rich Results on Google",
+    "description": "",
+    "rating": 4.6,
+    "review_count": 16,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Free - Lite",
+        "price_text": "Free",
+        "price_monthly": 0.0,
+        "is_free": true,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Basic",
+        "price_text": "$15.99/month",
+        "price_monthly": 15.99,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:49.580441+00:00"
+  },
+  {
+    "slug": "rabbitseo",
+    "url": "https://apps.shopify.com/rabbitseo",
+    "name": "Rabbit SEO Traffic Booster",
+    "developer": "RabbitSEO",
+    "tagline": "Boost Traffic & Get your Website Discoverable",
+    "description": "",
+    "rating": 4.5,
+    "review_count": 28,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Free",
+        "price_text": "Free",
+        "price_monthly": 0.0,
+        "is_free": true,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Premium",
+        "price_text": "$25/month",
+        "price_monthly": 25.0,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Business",
+        "price_text": "$75/month",
+        "price_monthly": 75.0,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Enterprise",
+        "price_text": "$200/month",
+        "price_monthly": 200.0,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:52.286852+00:00"
+  },
+  {
+    "slug": "ongoing-seo",
+    "url": "https://apps.shopify.com/ongoing-seo",
+    "name": "Ongoing ‑ AI SEO Optimizer App",
+    "developer": "Ongoing Apps",
+    "tagline": "Ongoing SEO drives traffic and helps you rank higher on...",
+    "description": "Ongoing SEO is a powerful Shopify app for Search Engine Optimization! Increase Google Ranking, drive organic traffic, get rich results & optimize products",
+    "rating": 4.7,
+    "review_count": 78,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Free",
+        "price_text": "Free",
+        "price_monthly": 0.0,
+        "is_free": true,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "SEO Pro Plan",
+        "price_text": "$19.99/month",
+        "price_monthly": 19.99,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:55.163987+00:00"
+  },
+  {
+    "slug": "seo-meta-tag",
+    "url": "https://apps.shopify.com/seo-meta-tag",
+    "name": "OptizenAI ‑ SEO & AI Tools",
+    "developer": "Optizenapp",
+    "tagline": "Update content with AI at scale + SEO collections &...",
+    "description": "Update content at scale with controlled AI including SEO meta information, tag page SEO and more! Free AI then PAYG credits. ",
+    "rating": 4.6,
+    "review_count": 11,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Optizen AI FREE",
+        "price_text": "Free",
+        "price_monthly": 0.0,
+        "is_free": true,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Pro",
+        "price_text": "$19.99/month",
+        "price_monthly": 19.99,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Enterprise",
+        "price_text": "$29.99/month",
+        "price_monthly": 29.99,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:53:57.832741+00:00"
+  },
+  {
+    "slug": "booster-apps-seo-optimizer",
+    "url": "https://apps.shopify.com/booster-apps-seo-optimizer",
+    "name": "BOOSTER AI SEO OPTIMIZER",
+    "developer": "Booster SEO",
+    "tagline": "The trusted AI SEO app for speed, sharp images, higher...",
+    "description": "Improve page load speed and SEO scores with our bulk image compression engine. Monitor and automatically redirect broken links that are hurting your SEO. ",
+    "rating": 4.8,
+    "review_count": 4301,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "FREE",
+        "price_text": "Free",
+        "price_monthly": 0.0,
+        "is_free": true,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Pro",
+        "price_text": "$39/month",
+        "price_monthly": 39.0,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Premium",
+        "price_text": "$69/month",
+        "price_monthly": 69.0,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:54:00.690594+00:00"
+  },
+  {
+    "slug": "favseo",
+    "url": "https://apps.shopify.com/favseo",
+    "name": "FavSEO ‑ SEO & Page Speed",
+    "developer": "Activant Solutions Pvt Ltd",
+    "tagline": "Edit Meta Tags at one place with advanced SEO Audit....",
+    "description": "",
+    "rating": 5.0,
+    "review_count": 12,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Standard",
+        "price_text": "Free",
+        "price_monthly": 0.0,
+        "is_free": true,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Premium",
+        "price_text": "$9.95/month",
+        "price_monthly": 9.95,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:54:03.385573+00:00"
+  },
+  {
+    "slug": "proseotracker",
+    "url": "https://apps.shopify.com/proseotracker",
+    "name": "ProSEOTracker AI SEO Audit",
+    "developer": "ProSEOTracker",
+    "tagline": "Boost SEO Ranking with Smart AI SEO Optimizer & Site...",
+    "description": "",
+    "rating": 4.6,
+    "review_count": 9,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "Free Plan",
+        "price_text": "Free",
+        "price_monthly": 0.0,
+        "is_free": true,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Pro Plan",
+        "price_text": "$9.95/month",
+        "price_monthly": 9.95,
+        "is_free": false,
+        "has_free_trial": false
+      },
+      {
+        "plan_name": "Premium Plan",
+        "price_text": "$14.95/month",
+        "price_monthly": 14.95,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:54:06.366328+00:00"
+  },
+  {
+    "slug": "seo-optimizer",
+    "url": "https://apps.shopify.com/seo-optimizer",
+    "name": "SEO Optimizr",
+    "developer": "APPSYL.COM - Apps You Love",
+    "tagline": "Dynamic SEO placeholders = more visitors & better rankings!",
+    "description": "",
+    "rating": null,
+    "review_count": null,
+    "built_for_shopify": true,
+    "pricing_plans": [
+      {
+        "plan_name": "SEO Optimizr",
+        "price_text": "$14.99/month",
+        "price_monthly": 14.99,
+        "is_free": false,
+        "has_free_trial": false
+      }
+    ],
+    "scraped_at": "2026-04-26T14:54:08.977673+00:00"
+  }
+]
