@@ -12,8 +12,13 @@ dist/
 build/
 
 # 資料檔
-data/shopify_apps.db    # SQLite 不上傳（太大、二進位）
-data/snapshots/         # 原始 JSON 不上傳
+# SQLite 不上傳（太大、二進位）
+data/*.db
+data/*.db-journal
+data/*.db-bak
+data/*.bak
+# data/snapshots/ 原始 JSON 不上傳
+data/snapshots/
 # data/csv/ 是允許上傳的（給 Streamlit Cloud 讀取）
 
 # 環境變數

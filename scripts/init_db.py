@@ -17,55 +17,68 @@ def init_db(db_path: str = DB_PATH):
     c.executescript("""
         -- App 基本資料表
         CREATE TABLE IF NOT EXISTS apps (
-            id              INTEGER PRIMARY KEY AUTOINCREMENT,
-            slug            TEXT    UNIQUE NOT NULL,   -- URL slug，如 "plug-in-seo"
-            url             TEXT    NOT NULL,
-            name            TEXT,
-            developer       TEXT,
-            tagline         TEXT,                      -- 簡短描述（title tag 內）
-            description     TEXT,                      -- 完整描述
-            rating          REAL,
-            review_count    INTEGER,
-            built_for_shopify INTEGER DEFAULT 0,       -- 0 or 1
-            scraped_at      TEXT                       -- ISO8601 timestamp
+            id                INTEGER PRIMARY KEY AUTOINCREMENT,
+            slug              TEXT    UNIQUE NOT NULL,
+            url               TEXT    NOT NULL,
+            name              TEXT,
+            developer         TEXT,
+            tagline           TEXT,
+            description       TEXT,
+            rating            REAL,
+            review_count      INTEGER,
+            built_for_shopify INTEGER DEFAULT 0,
+            scraped_at        TEXT
         );
 
-        -- 定價方案表（一個 App 可有多個方案）
+        -- App 分類關聯表（多對多：一個 App 可屬於多個分類）
+        CREATE TABLE IF NOT EXISTS app_categories (
+            app_id        INTEGER NOT NULL REFERENCES apps(id),
+            category_slug TEXT    NOT NULL,
+            PRIMARY KEY (app_id, category_slug)
+        );
+
+        -- 定價方案表
         CREATE TABLE IF NOT EXISTS pricing_plans (
-            id              INTEGER PRIMARY KEY AUTOINCREMENT,
-            app_id          INTEGER NOT NULL REFERENCES apps(id),
-            plan_name       TEXT,
-            price_text      TEXT,                      -- 原始文字，如 "$9.99/month"
-            price_monthly   REAL,                      -- 數字，0 表示免費
-            is_free         INTEGER DEFAULT 0,         -- 0 or 1
-            has_free_trial  INTEGER DEFAULT 0          -- 0 or 1
+            id             INTEGER PRIMARY KEY AUTOINCREMENT,
+            app_id         INTEGER NOT NULL REFERENCES apps(id),
+            plan_name      TEXT,
+            price_text     TEXT,
+            price_monthly  REAL,
+            is_free        INTEGER DEFAULT 0,
+            has_free_trial INTEGER DEFAULT 0
         );
 
-        -- 評論表（用於關鍵字分析）
+        -- 評論表
         CREATE TABLE IF NOT EXISTS reviews (
             id              INTEGER PRIMARY KEY AUTOINCREMENT,
             app_id          INTEGER NOT NULL REFERENCES apps(id),
+            review_id       TEXT,           -- Shopify 的評論 ID
             rating          INTEGER,
-            content         TEXT,
+            body            TEXT,
             author          TEXT,
-            reviewed_at     TEXT,
-            scraped_at      TEXT
+            duration_of_use TEXT,           -- 使用時長，e.g. "Over 4 years using the app"
+            reviewed_at     TEXT,           -- 評論日期
+            scraped_at      TEXT,
+            UNIQUE(app_id, review_id)
         );
 
-        -- 快照表（用於趨勢分析）
+        -- 歷史快照表（用於趨勢分析）
         CREATE TABLE IF NOT EXISTS snapshots (
-            id              INTEGER PRIMARY KEY AUTOINCREMENT,
-            app_id          INTEGER NOT NULL REFERENCES apps(id),
-            rating          REAL,
-            review_count    INTEGER,
-            snapshot_date   TEXT NOT NULL              -- YYYY-MM-DD
+            id            INTEGER PRIMARY KEY AUTOINCREMENT,
+            app_id        INTEGER NOT NULL REFERENCES apps(id),
+            rating        REAL,
+            review_count  INTEGER,
+            snapshot_date TEXT NOT NULL
         );
 
-        -- 索引：加速常用查詢
-        CREATE INDEX IF NOT EXISTS idx_apps_rating       ON apps(rating DESC);
-        CREATE INDEX IF NOT EXISTS idx_apps_review_count ON apps(review_count DESC);
-        CREATE INDEX IF NOT EXISTS idx_snapshots_date    ON snapshots(snapshot_date);
-        CREATE INDEX IF NOT EXISTS idx_snapshots_app     ON snapshots(app_id, snapshot_date);
+        -- 索引
+        CREATE INDEX IF NOT EXISTS idx_apps_rating         ON apps(rating DESC);
+        CREATE INDEX IF NOT EXISTS idx_apps_review_count   ON apps(review_count DESC);
+        CREATE INDEX IF NOT EXISTS idx_app_categories_cat  ON app_categories(category_slug);
+        CREATE INDEX IF NOT EXISTS idx_snapshots_date      ON snapshots(snapshot_date);
+        CREATE INDEX IF NOT EXISTS idx_snapshots_app       ON snapshots(app_id, snapshot_date);
+        CREATE INDEX IF NOT EXISTS idx_reviews_app         ON reviews(app_id);
+        CREATE INDEX IF NOT EXISTS idx_reviews_rating      ON reviews(rating);
     """)
 
     conn.commit()

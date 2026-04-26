@@ -28,7 +28,9 @@ def export_all(db_path: str = DB_PATH, csv_dir: str = CSV_DIR):
     tables = {
         "apps": "SELECT * FROM apps",
         "pricing_plans": "SELECT * FROM pricing_plans",
+        "app_categories": "SELECT * FROM app_categories",
         "snapshots": "SELECT * FROM snapshots",
+        "reviews": "SELECT * FROM reviews",
     }
 
     for name, query in tables.items():
