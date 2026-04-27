@@ -1,43 +1,57 @@
 # Shopify App Radar 📡
 
-Shopify App Store 市場研究工具，用於分析競品、定價策略與市場趨勢。
+A personal research tool for analyzing the Shopify App Store — competitor landscape, pricing strategy, and review insights.
 
-> **私有專案** — 資料與程式碼僅供個人研究使用，請勿直接取用資料。
+> **Open to clone** — No scraped data is included in this repo. You run the scraper yourself and build your own local database.
 
 ---
 
-## 功能
+## Features
 
-- **競品分析** — SEO 分類 App 排行、評分分佈、Built for Shopify 認證影響
-- **定價分析** — 月費區間、免費試用比例、定價策略分佈
-- **趨勢追蹤** — 每週快照，長期追蹤評論成長速度與新上架 App
+- **Market Overview** — Side-by-side competitor comparison table, pricing tier distribution, rating vs. review count scatter
+- **Pain Point Radar** — Aggregated negative keywords across competitors to surface market gaps; cross-app table-stakes features from positive reviews
+- **App Deep Dive** — Per-app pricing breakdown, review rating distribution, positive/negative keyword analysis, and filterable review browser
 
-## 技術架構
+## Architecture
 
 ```
-Shopify App Store (sitemap + 詳細頁爬取)
+Shopify App Store (sitemap discovery + SSR detail pages)
         ↓
 Python scraper (requests + BeautifulSoup)
         ↓
-SQLite → CSV export
+SQLite (local dev) → CSV export (Streamlit Cloud)
         ↓
-Streamlit dashboard
+Streamlit dashboard (3 pages)
 ```
 
-## 資料更新頻率
-
-每週日自動更新（由 Cowork 排程管理）。
-
-## 本地執行
+## Getting Started
 
 ```bash
+# 1. Install dependencies
 pip install -r requirements.txt
+
+# 2. Initialize the database
 python scripts/init_db.py
-python scripts/run_scrape.py --keywords seo --snapshot
+
+# 3. Scrape basic app data for a topic
+python scripts/run_scrape.py --category seo --snapshot
+
+# 4. Scrape full reviews for watchlisted competitors
+python scripts/run_scrape.py --deep-reviews --category seo
+
+# 5. Launch the dashboard
 streamlit run dashboard/app.py
 ```
 
-## 授權
+## Adding Your Own Topics & Competitors
 
-Copyright © 2026 Pin-Han. All rights reserved.  
-本專案程式碼與資料不授權任何形式的公開使用或散佈。
+Edit `config/categories.py` to add a new topic, and `config/watchlist.py` to specify which apps to deep-analyze. The scraper and dashboard pick up changes automatically.
+
+## Data Updates
+
+Scraped data is not committed to this repo. Run the scraper locally to populate your own `data/shopify_apps.db`. Automated weekly scraping is managed via Cowork scheduled tasks (every Sunday at noon).
+
+## License
+
+MIT License — feel free to fork and adapt for your own research.  
+Copyright © 2026 Pin-Han.
