@@ -21,9 +21,10 @@ data/*.bak
 data/snapshots/
 # data/csv/ 是允許上傳的（給 Streamlit Cloud 讀取）
 
-# 環境變數
+# 環境變數 & 憑證
 .env
 .env.local
+credentials/
 
 # 系統檔
 .DS_Store

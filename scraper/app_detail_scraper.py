@@ -88,8 +88,20 @@ def scrape_app(
     # ── 3. Built for Shopify badge ──
     built_for_shopify = _parse_built_for_shopify(resp.text)
 
-    # ── 4. Pricing plans ──
+    # ── 4. Pricing plans（含 features）──
     pricing_plans = _parse_pricing(soup)
+
+    # ── 5. Launched date ──
+    launched_date = _parse_launched_date(soup)
+
+    # ── 6. Categories ──
+    categories = _parse_categories(soup)
+
+    # ── 7. Works with ──
+    works_with = _parse_works_with(soup)
+
+    # ── 8. Trial days ──
+    trial_days = _parse_trial_days(soup)
 
     return {
         "slug": slug,
@@ -101,6 +113,10 @@ def scrape_app(
         "rating": core.get("rating"),
         "review_count": core.get("review_count"),
         "built_for_shopify": built_for_shopify,
+        "launched_date": launched_date,
+        "categories": categories,
+        "works_with": works_with,
+        "trial_days": trial_days,
         "pricing_plans": pricing_plans,
         "scraped_at": datetime.now(timezone.utc).isoformat(),
     }
@@ -220,6 +236,9 @@ def _parse_single_plan(card) -> Optional[dict]:
         card.find(string=re.compile(r"free trial|day free", re.IGNORECASE))
     )
 
+    # 功能列表
+    features = _parse_plan_features(card)
+
     if not plan_name and not price_text:
         return None
 
@@ -229,7 +248,96 @@ def _parse_single_plan(card) -> Optional[dict]:
         "price_monthly": price_monthly,
         "is_free": is_free or price_monthly == 0.0,
         "has_free_trial": has_free_trial,
+        "features": features,
     }
+
+
+def _parse_plan_features(card) -> list[str]:
+    """解析單一方案 card 的功能列表。"""
+    features_header = card.find("p", string=re.compile(r"^\s*Features\s*$"))
+    if not features_header:
+        return []
+    parent = features_header.parent
+    feature_list = parent.find("ul")
+    if not feature_list:
+        return []
+    items = []
+    for li in feature_list.find_all("li"):
+        text = li.get_text(strip=True)
+        if text:
+            items.append(text)
+    return items
+
+
+def _parse_categories(soup: BeautifulSoup) -> str:
+    """解析 App Store 官方功能標籤，回傳逗號分隔字串。"""
+    cat_els = soup.find_all(string=re.compile(r"^\s*Categories\s*$"))
+    if not cat_els:
+        return ""
+    container = cat_els[0].parent.parent
+    if not container:
+        return ""
+    col3 = container.find(
+        "div", class_=lambda c: c and "tw-col-span-3" in c
+    )
+    if not col3:
+        return ""
+    cats = []
+    seen = set()
+    for el in col3.children:
+        if hasattr(el, "name") and el.name == "button":
+            break
+        if hasattr(el, "name") and el.name == "a":
+            text = el.get_text(strip=True)
+            if text and text not in seen:
+                seen.add(text)
+                cats.append(text)
+    return ", ".join(cats)
+
+
+def _parse_works_with(soup: BeautifulSoup) -> str:
+    """解析支援整合的第三方工具，回傳逗號分隔字串。"""
+    ww_els = soup.find_all(string=re.compile(r"^\s*Works with\s*$"))
+    if not ww_els:
+        return ""
+    container = ww_els[0].parent.parent
+    if not container:
+        return ""
+    items = [
+        t.strip() for t in container.stripped_strings
+        if t.strip() != "Works with"
+    ]
+    return ", ".join(items)
+
+
+def _parse_trial_days(soup: BeautifulSoup) -> int:
+    """解析免費試用天數。"""
+    trial_els = soup.find_all(
+        string=re.compile(r"(\d+).?day\s*(free\s*)?trial", re.IGNORECASE)
+    )
+    if trial_els:
+        m = re.search(r"(\d+)", trial_els[0].strip())
+        if m:
+            return int(m.group(1))
+    return 0
+
+
+def _parse_launched_date(soup: BeautifulSoup) -> Optional[str]:
+    """
+    解析 App 上架日期。
+    HTML 結構：<p>Launched</p> 在一個 grid div 內，日期文字在同一個容器中。
+    例如容器文字為 "LaunchedJune 2, 2011"。
+    """
+    results = soup.find_all(string=re.compile(r"^\s*Launched\s*$"))
+    if not results:
+        return None
+    container = results[0].parent.parent
+    if not container:
+        return None
+    text = container.get_text(strip=True)
+    # 格式："LaunchedJune 2, 2011"
+    date_str = text.replace("Launched", "").strip()
+    return date_str if date_str else None
 
 
 def _fallback_pricing(soup: BeautifulSoup) -> list[dict]:

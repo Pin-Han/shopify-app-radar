@@ -1,6 +1,6 @@
 # Shopify App Radar — CLAUDE.md
 
-> 個人研究工具：選定主題（如 SEO）→ 查看熱門競品 → 深度分析價格、功能、評論關鍵字。
+> 團隊競品分析工具：爬取 Shopify App Store SEO 類 App 的資料與評論，寫入 Google Sheets 供團隊共用分析。
 > 目標：在開發 Shopify App 前，用資料輔助競品調查與定價策略制定。
 
 ---
@@ -14,7 +14,7 @@
 5. [資料流程](#5-資料流程)
 6. [常用指令](#6-常用指令)
 7. [自動化排程](#7-自動化排程)
-8. [部署：Streamlit Cloud](#8-部署streamlit-cloud)
+8. [Google Sheets 設定](#8-google-sheets-設定)
 9. [新增分類 / 競品](#9-新增分類--競品)
 
 ---
@@ -24,11 +24,15 @@
 | 問題 | 工具能回答的 |
 |------|------------|
 | 我要進哪個分類？ | 分類競爭熱度、平均評分分佈 |
-| 我的競品弱在哪？ | 負評關鍵字分析、1★/2★ 高頻抱怨 |
+| 我的競品弱在哪？ | 評論原始資料，在 Sheets 中自行分析 |
 | 我的定價怎麼設？ | 同分類定價方案分佈、主流價格帶 |
-| 哪些功能值得做？ | 5★ 正向關鍵字：用戶讚賞的功能 |
+| 哪些 App 是新進者？ | 近半年上架的 App，觀察切入角度 |
 
-**初期聚焦分類**：`SEO`（可擴展至 reviews、upsell、loyalty）
+**聚焦分類**：`SEO`（可擴展至 reviews、upsell、loyalty）
+
+**觀察對象**：
+- **Top Players**：review 數最多的前 10 個 SEO App
+- **New Entrants**：近半年內上架的 SEO App
 
 ---
 
@@ -41,7 +45,7 @@
 - 評論頁（`/app-slug/reviews`）是 **SSR**，可直接解析
 
 ### 可取得的資料
-- App 基本資訊：名稱、開發者、描述、評分、評論數、BFS 認證
+- App 基本資訊：名稱、開發者、描述、評分、評論數、BFS 認證、上架日期
 - 定價方案：方案名稱、月費、免費試用
 - 評論：文字內容、星等、評論者名稱、使用時長
 
@@ -51,7 +55,7 @@
 
 ### 注意事項
 - 請控制爬取頻率（每次請求間隔 2 秒），避免對 Shopify 造成負擔
-- 資料僅供個人研究使用
+- 資料僅供團隊研究使用
 
 ---
 
@@ -62,6 +66,7 @@ shopify-app-radar/
 │
 ├── CLAUDE.md               # 本文件
 ├── .gitignore
+├── .env.example            # 環境變數範本
 ├── requirements.txt
 │
 ├── config/                 # 設定層
@@ -71,44 +76,22 @@ shopify-app-radar/
 ├── scraper/                # 資料蒐集層
 │   ├── __init__.py
 │   ├── app_list_scraper.py     # 從 sitemap 過濾 App slug
-│   ├── app_detail_scraper.py   # 爬單一 App 詳細頁（定價、描述）
+│   ├── app_detail_scraper.py   # 爬單一 App 詳細頁（定價、描述、上架日期）
 │   └── review_scraper.py       # 爬評論（SSR，支援分頁、星等篩選）
 │
-├── analysis/               # 資料分析層
+├── sheets/                 # Google Sheets 整合層
 │   ├── __init__.py
-│   ├── competitor.py           # 競品排名、評分分佈
-│   ├── pricing.py              # 定價策略統計
-│   └── keywords.py             # 正/負向評論關鍵字提取
-│
-├── data/
-│   ├── shopify_apps.db         # SQLite（gitignore）
-│   └── csv/                    # Streamlit Cloud 用 CSV（git 追蹤）
-│       ├── apps.csv
-│       ├── pricing_plans.csv
-│       ├── app_categories.csv
-│       ├── snapshots.csv
-│       ├── reviews.csv
-│       └── last_updated.txt
-│
-├── dashboard/              # Streamlit 儀表板
-│   ├── app.py                  # 首頁：主題選擇 + 熱門競品卡片
-│   ├── sidebar.py              # 共用側邊欄（部分分析頁使用）
-│   ├── data_loader.py          # 統一資料讀取（自動切換 SQLite/CSV）
-│   └── pages/
-│       ├── app_detail.py       # App 深度分析（定價、評論、關鍵字）
-│       ├── 01_overview.py      # 分類總覽
-│       ├── 02_competitors.py   # 競品排行
-│       ├── 03_pricing.py       # 定價分析
-│       └── 04_trends.py        # 趨勢分析（需多週資料）
+│   ├── client.py               # Google Sheets 連線、認證
+│   └── writer.py               # 各 Tab 寫入邏輯
 │
 ├── scripts/
-│   ├── init_db.py              # 初始化 SQLite schema
-│   ├── run_scrape.py           # 爬取 CLI（支援多模式）
-│   └── export_csv.py           # 匯出 CSV 供 Streamlit Cloud
+│   └── run_scrape_sheets.py    # 爬取 + 寫入 Sheets 的 CLI 入口
 │
-└── docs/
-    ├── db_schema.md
-    └── selectors.md
+├── docs/
+│   ├── google-sheets-spec.md   # Google Sheets 資料規格書
+│   └── selectors.md            # CSS selector 文件
+│
+└── data/                   # 本地資料（gitignore）
 ```
 
 ---
@@ -116,7 +99,7 @@ shopify-app-radar/
 ## 4. 模組說明
 
 ### config/categories.py
-主題分類的單一來源：新增主題只需在這裡加一筆 dict。
+主題分類定義。新增主題只需在這裡加一筆 dict。
 
 ```python
 CATEGORIES = [
@@ -125,46 +108,21 @@ CATEGORIES = [
 ]
 ```
 
-Helper：`get_by_slug()`, `all_slugs()`, `slug_to_name()`
-
 ### config/watchlist.py
-每個主題的熱門競品清單。`run_scrape.py --deep-reviews` 會讀取此清單爬取完整評論。
+每個主題的競品觀察清單。`--reviews-only` 模式會讀取此清單。
 
-```python
-WATCHLIST = {
-    "seo": [
-        {"slug": "plug-in-seo",   "name": "Plug In SEO"},
-        {"slug": "seo-manager",   "name": "SEO Manager"},
-        ...
-    ],
-    ...
-}
-```
+### scraper/app_detail_scraper.py
+爬取單一 App 的詳細頁面，回傳包含 `launched_date` 的 dict。
 
-Helper：`get_slugs(category_slug)`, `all_watched_slugs()`
+### sheets/client.py
+Google Sheets 連線，使用 Service Account 認證。
 
-### scraper/review_scraper.py
-爬取指定 App 的評論頁（SSR，`/app-slug/reviews?page=N`）。
-
-```python
-reviews = scrape_reviews("plug-in-seo", max_pages=20)
-# 每則評論：{slug, review_id, author, rating, body, date, duration_of_use}
-```
-
-### analysis/keywords.py
-從評論文字提取高頻關鍵字，支援單詞 + bigram。
-
-```python
-pos_kw = positive_keywords(reviews, top_n=15)  # 4★+5★
-neg_kw = negative_keywords(reviews, top_n=15)  # 1★+2★
-```
-
-### dashboard/data_loader.py
-自動切換 SQLite（本地）/ CSV（Streamlit Cloud）。
-
-新增函式：
-- `load_reviews(app_slug)` → DataFrame（評論）
-- `load_app_detail(app_slug)` → dict（基本資訊 + 定價 + 評論統計）
+### sheets/writer.py
+四個 Tab 的寫入邏輯：
+- `write_apps()` — 全量覆寫
+- `write_pricing()` — 全量覆寫
+- `write_reviews()` — 增量寫入（依 review_id 去重）
+- `write_snapshots()` — 增量寫入（依 app_slug + snapshot_date 去重）
 
 ---
 
@@ -173,21 +131,19 @@ neg_kw = negative_keywords(reviews, top_n=15)  # 1★+2★
 ```
 Shopify App Store
     │
-    ├─ app_list_scraper.py  → 從 sitemap 找到 App slugs
-    ├─ app_detail_scraper.py → 爬 App 頁面（基本資訊、定價）
+    ├─ app_list_scraper.py  → 從 sitemap 找到 SEO App slugs
+    ├─ app_detail_scraper.py → 爬 App 頁面（基本資訊、定價、上架日期）
     └─ review_scraper.py    → 爬評論頁（評論文字、星等）
              │
-             ▼
-    data/shopify_apps.db  (apps + pricing_plans + reviews + snapshots)
+             ├─ 依 review_count 排序 → Top Players
+             ├─ 依 launched_date 篩選 → New Entrants
              │
-             ├─ analysis/keywords.py  → 正/負向關鍵字
-             ├─ analysis/competitor.py → 競品排名、統計
-             └─ analysis/pricing.py   → 定價分析
-                      │
-                      ▼
-    dashboard/  (Streamlit)
-      app.py           → 主題 + 熱門競品卡片格局
-      pages/app_detail.py → 單一 App 深度分析
+             ▼
+    Google Sheets（一個 Spreadsheet，四個 Tab）
+      Apps      → 所有目標 App 基本資料
+      Pricing   → 定價方案
+      Reviews   → 評論原始資料
+      Snapshots → 每週快照（趨勢追蹤）
 ```
 
 ---
@@ -195,76 +151,61 @@ Shopify App Store
 ## 6. 常用指令
 
 ```bash
-# 初始化（首次使用）
-python scripts/init_db.py
+# 完整執行（發現 + 篩選 + 爬評論 + 寫 Sheets + 快照）
+python scripts/run_scrape_sheets.py --snapshot --max-review-pages 10
 
-# 爬取 SEO 分類基本資料（+ 快照）
-python scripts/run_scrape.py --category seo --snapshot
+# 測試（只爬前 10 個 App）
+python scripts/run_scrape_sheets.py --limit 10 --max-review-pages 2
 
-# 爬取所有分類
-python scripts/run_scrape.py --all-categories --snapshot
+# 只更新評論（使用 watchlist，不重新發現）
+python scripts/run_scrape_sheets.py --reviews-only --max-review-pages 5
 
-# 對 watchlist 中的 SEO 競品爬取完整評論
-python scripts/run_scrape.py --deep-reviews --category seo
-
-# 對所有分類 watchlist 爬取評論（每個 App 最多 10 頁）
-python scripts/run_scrape.py --deep-reviews --all-categories --max-review-pages 10
-
-# 測試用（只爬 5 筆）
-python scripts/run_scrape.py --category seo --limit 5
-
-# 匯出 CSV（Streamlit Cloud 用）
-python scripts/export_csv.py
-
-# 啟動儀表板
-streamlit run dashboard/app.py
+# 自訂 Top / New 數量
+python scripts/run_scrape_sheets.py --top-n 15 --new-n 10 --snapshot
 ```
 
 ---
 
 ## 7. 自動化排程
 
-已由 Cowork 設定每週日 9am 自動執行：
+每週日自動執行：
 
-```
-python scripts/run_scrape.py --all-categories --snapshot
-python scripts/run_scrape.py --deep-reviews --all-categories --max-review-pages 5
-python scripts/export_csv.py
-git add data/csv/ && git commit -m "weekly update $(date +%Y-%m-%d)" && git push
+```bash
+python scripts/run_scrape_sheets.py --snapshot --max-review-pages 10
 ```
 
-Streamlit Cloud 偵測到 push 後自動重新部署。
+資料直接寫入 Google Sheets，不需要 git push。
 
 ---
 
-## 8. 部署：Streamlit Cloud
+## 8. Google Sheets 設定
 
-| 環境 | 資料來源 |
-|------|---------|
-| 本地開發 | `data/shopify_apps.db`（SQLite，gitignore） |
-| Streamlit Cloud | `data/csv/*.csv`（已 commit 到 repo） |
+### 環境變數
 
-`data_loader.py` 自動判斷環境，dashboard 無需修改。
+```bash
+# .env 檔案
+GOOGLE_SERVICE_ACCOUNT_JSON=credentials/service-account.json
+SHEETS_SPREADSHEET_ID=your-spreadsheet-id
+```
 
-### 部署步驟
-1. 前往 [share.streamlit.io](https://share.streamlit.io)
-2. 連結 GitHub repo：`Pin-Han/shopify-app-radar`（private）
-3. Main file path：`dashboard/app.py`
-4. 按 Deploy
+### 設定步驟
+1. 在 Google Cloud Console 建立 Service Account
+2. 下載 JSON key 到 `credentials/service-account.json`
+3. 建立 Google Spreadsheet，將 Service Account email 加為編輯者
+4. 複製 Spreadsheet ID（URL 中 `/d/` 和 `/edit` 之間的字串）到 `.env`
 
 ---
 
 ## 9. 新增分類 / 競品
 
-### 新增主題分類（如 email marketing）
+### 新增主題分類
 1. 編輯 `config/categories.py`，加入新 dict
 2. 編輯 `config/watchlist.py`，加入對應競品 slug
-3. 執行爬蟲：`python scripts/run_scrape.py --category <新slug> --snapshot`
-4. 執行評論爬蟲：`python scripts/run_scrape.py --deep-reviews --category <新slug>`
+3. 執行：`python scripts/run_scrape_sheets.py --category <新slug> --snapshot`
 
 ### 新增單一競品到 watchlist
-1. 直接在 `config/watchlist.py` 加入 slug
-2. 執行 `python scripts/run_scrape.py --deep-reviews --category <slug>`
+1. 在 `config/watchlist.py` 加入 slug
+2. 執行：`python scripts/run_scrape_sheets.py --reviews-only --category <slug>`
 
 ### 爬蟲維護（Shopify 改版時）
 參考 `docs/selectors.md` 對照 selector，用瀏覽器開發者工具確認結構後更新對應 scraper。

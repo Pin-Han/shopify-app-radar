@@ -16,7 +16,8 @@ import time
 import requests
 from typing import Optional
 
-SITEMAP_URL = "https://apps.shopify.com/sitemap.xml"
+SITEMAP_INDEX_URL = "https://apps.shopify.com/sitemap.xml"
+SITEMAP_APPS_URL = "https://apps.shopify.com/sitemap_apps_en.xml"
 
 HEADERS = {
     "User-Agent": (
@@ -36,7 +37,7 @@ def fetch_all_app_urls(session: Optional[requests.Session] = None) -> list[str]:
     s = session or requests.Session()
     s.headers.update(HEADERS)
 
-    resp = s.get(SITEMAP_URL, timeout=30)
+    resp = s.get(SITEMAP_APPS_URL, timeout=60)
     resp.raise_for_status()
 
     urls = re.findall(r"<loc>(https://apps\.shopify\.com/[^<]+)</loc>", resp.text)
