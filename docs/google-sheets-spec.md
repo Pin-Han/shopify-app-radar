@@ -57,7 +57,10 @@ WATCHLIST = {
 | `rating` | JSON-LD (`aggregateRating`) | 平均星等（0-5） |
 | `review_count` | JSON-LD (`ratingCount`) | 評論總數 |
 | `built_for_shopify` | HTML 文字搜尋 | 是否有 BFS 認證標章 |
-| `launched_date` | HTML 解析 | 上架日期（如 `June 2, 2011`）**← 新增** |
+| `launched_date` | HTML 解析 | 上架日期（如 `June 2, 2011`） |
+| `categories` | HTML 解析 | App Store 官方功能標籤（逗號分隔） |
+| `works_with` | HTML 解析 | 支援整合的第三方工具（逗號分隔） |
+| `trial_days` | HTML 解析 | 免費試用天數（無則填 0） |
 | `app_type` | 自行標記 | `top` 或 `new`，標記此 App 屬於哪組 |
 | `scraped_at` | 系統時間 | 爬取時間（ISO 8601） |
 

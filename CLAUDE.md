@@ -41,12 +41,13 @@
 ### 來源
 - Shopify App Store 公開頁面（`https://apps.shopify.com`）
 - 爬蟲：`requests` + `BeautifulSoup`，無需 API key
-- 發現策略：`apps.shopify.com/sitemap.xml`（約 5,796 個 App URL）
+- 發現策略：`apps.shopify.com/sitemap_apps_en.xml`（約 20,000+ 個 App URL）
 - 評論頁（`/app-slug/reviews`）是 **SSR**，可直接解析
 
 ### 可取得的資料
-- App 基本資訊：名稱、開發者、描述、評分、評論數、BFS 認證、上架日期
+- App 基本資訊：名稱、開發者、描述、評分、評論數、BFS 認證、上架日期、官方分類標籤、整合工具、免費試用天數
 - 定價方案：方案名稱、月費、免費試用
+- 方案功能：每個方案的功能條目、數量限制
 - 評論：文字內容、星等、評論者名稱、使用時長
 
 ### 無法取得
@@ -118,9 +119,10 @@ CATEGORIES = [
 Google Sheets 連線，使用 Service Account 認證。
 
 ### sheets/writer.py
-四個 Tab 的寫入邏輯：
+五個 Tab 的寫入邏輯：
 - `write_apps()` — 全量覆寫
 - `write_pricing()` — 全量覆寫
+- `write_plan_features()` — 全量覆寫（每列 = 一個 App 的一個方案的一個功能條目）
 - `write_reviews()` — 增量寫入（依 review_id 去重）
 - `write_snapshots()` — 增量寫入（依 app_slug + snapshot_date 去重）
 
@@ -139,11 +141,12 @@ Shopify App Store
              ├─ 依 launched_date 篩選 → New Entrants
              │
              ▼
-    Google Sheets（一個 Spreadsheet，四個 Tab）
-      Apps      → 所有目標 App 基本資料
-      Pricing   → 定價方案
-      Reviews   → 評論原始資料
-      Snapshots → 每週快照（趨勢追蹤）
+    Google Sheets（一個 Spreadsheet，五個 Tab）
+      Apps          → 所有目標 App 基本資料（含 categories, works_with, trial_days）
+      Pricing       → 定價方案
+      Plan Features → 每個方案的功能條目（一列一個功能）
+      Reviews       → 評論原始資料
+      Snapshots     → 每週快照（趨勢追蹤）
 ```
 
 ---
