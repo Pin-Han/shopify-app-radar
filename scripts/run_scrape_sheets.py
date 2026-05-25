@@ -155,25 +155,47 @@ def fetch_reviews_for_apps(
     apps: list[dict],
     max_pages: int = 10,
 ) -> list[dict]:
-    """對目標 App 爬取評論。"""
-    print(f"\n── 評論爬取：{len(apps)} 個 App，每個最多 {max_pages} 頁 ──")
+    """
+    對目標 App 分星等爬取評論。
+
+    策略：按 5★/4★/3★/2★/1★ 分別爬取，確保低分評論不被稀釋。
+      5★ → 3 頁（30 則）
+      4★ → 2 頁（20 則）
+      3★ → 2 頁（20 則）
+      2★ → 3 頁（30 則）
+      1★ → 3 頁（30 則）
+    合計：最多 130 則/App
+    """
+    STAR_PAGES = {5: 3, 4: 2, 3: 2, 2: 3, 1: 3}
+    total_pages = sum(STAR_PAGES.values())
+    print(f"\n── 評論爬取（分星等）：{len(apps)} 個 App，每個最多 {total_pages} 頁 ──")
     all_reviews = []
 
     for app in apps:
         slug = app["slug"]
         name = app.get("name", slug)
         print(f"\n  爬取 [{name}] 評論...")
-        reviews = scrape_reviews(slug, max_pages=max_pages, delay=1.5)
+        app_reviews = []
 
-        # 補上 app_slug 和 app_name
-        for r in reviews:
-            r["app_slug"] = slug
-            r["app_name"] = name
-            r["reviewed_at"] = r.pop("date", "")
-            r["scraped_at"] = datetime.now(timezone.utc).isoformat()
+        for star, pages in STAR_PAGES.items():
+            reviews = scrape_reviews(slug, max_pages=pages, delay=1.5, star_filter=star)
+            app_reviews.extend(reviews)
 
-        all_reviews.extend(reviews)
-        print(f"  ✅ [{name}] 爬到 {len(reviews)} 則")
+        # 依 review_id 去重（不同星等頁面可能重疊）
+        seen_ids = set()
+        unique_reviews = []
+        for r in app_reviews:
+            rid = r.get("review_id")
+            if rid and rid not in seen_ids:
+                seen_ids.add(rid)
+                r["app_slug"] = slug
+                r["app_name"] = name
+                r["reviewed_at"] = r.pop("date", "")
+                r["scraped_at"] = datetime.now(timezone.utc).isoformat()
+                unique_reviews.append(r)
+
+        all_reviews.extend(unique_reviews)
+        print(f"  ✅ [{name}] 爬到 {len(unique_reviews)} 則")
 
     print(f"\n  合計評論：{len(all_reviews)} 則")
     return all_reviews

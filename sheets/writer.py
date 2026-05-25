@@ -32,7 +32,7 @@ PLAN_FEATURES_HEADERS = [
 
 REVIEWS_HEADERS = [
     "app_slug", "app_name", "review_id", "rating", "author",
-    "body", "duration_of_use", "reviewed_at", "scraped_at",
+    "body", "duration_of_use", "has_reply", "reviewed_at", "scraped_at",
 ]
 
 SNAPSHOTS_HEADERS = [

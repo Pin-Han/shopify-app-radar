@@ -45,6 +45,10 @@ def get_or_create_worksheet(
     """取得或建立指定名稱的 worksheet，確保 header row 存在。"""
     try:
         ws = spreadsheet.worksheet(title)
+        # 確保 header row 存在（清空後可能遺失）
+        first_row = ws.row_values(1)
+        if not first_row or first_row != headers:
+            ws.update([headers], "A1")
     except gspread.WorksheetNotFound:
         ws = spreadsheet.add_worksheet(title=title, rows=1000, cols=len(headers))
         ws.update([headers], "A1")

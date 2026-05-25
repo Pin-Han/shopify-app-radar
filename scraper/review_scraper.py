@@ -147,6 +147,14 @@ def _parse_review_page(html: str, slug: str) -> list[dict]:
         if time_el:
             date_str = time_el.get("datetime", time_el.get_text(strip=True))
 
+        # 開發者是否有回覆（檢查回覆容器裡是否有實際文字）
+        has_reply = False
+        reply_el = container.find(attrs={"data-merchant-review-reply": True})
+        if reply_el:
+            reply_p = reply_el.find("p")
+            if reply_p and reply_p.get_text(strip=True):
+                has_reply = True
+
         reviews.append({
             "slug":           slug,
             "review_id":      review_id,
@@ -155,6 +163,7 @@ def _parse_review_page(html: str, slug: str) -> list[dict]:
             "body":           body,
             "date":           date_str,
             "duration_of_use": duration,
+            "has_reply":      has_reply,
         })
 
     return reviews
